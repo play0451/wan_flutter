@@ -1,8 +1,5 @@
-import 'dart:ui';
-
 import 'package:bot_toast/bot_toast.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -27,23 +24,7 @@ import 'global.dart';
 import 'package:easy_refresh/easy_refresh.dart';
 import 'package:go_router/go_router.dart';
 
-/// 设计尺寸
-Size get designSize {
-  final FlutterView firstView =
-      WidgetsBinding.instance.platformDispatcher.views.first;
-  //逻辑短边
-  final double shortSide =
-      firstView.physicalSize.shortestSide / firstView.devicePixelRatio;
-  //逻辑长边
-  final double longSide =
-      firstView.physicalSize.longestSide / firstView.devicePixelRatio;
-  //缩放比,设计尺寸越小元素越大
-  const double factor = 0.95;
-  //缩放后的短边和长边
-  return Size(shortSide * factor, longSide * factor);
-}
-
-void main() {
+void main() async {
   EasyRefresh.defaultHeaderBuilder = () {
     return ClassicHeader(
         dragText: "下拉刷新",
@@ -95,7 +76,6 @@ class _MyAppState extends ConsumerState<MyApp> {
 
     //此时不能使用屏幕适配工具的扩展方法,否则会报错,因为还没初始化完毕
     return ScreenUtilInit(
-      designSize: designSize,
       child: MaterialApp.router(
         title: "Wan flutter",
         routerConfig: router,
